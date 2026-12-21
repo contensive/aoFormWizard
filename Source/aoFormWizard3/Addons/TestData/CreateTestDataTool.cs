@@ -44,13 +44,13 @@ namespace Contensive.FormWidget.Addons {
                 if (cp.ServerConfig.productionEnvironment) { return "<p>This tool is disabled because the server is a production server</p>"; }
                 // 
                 // -- Go To Forms Manager
-                if (cp.Doc.GetText("button").Equals("Go To Forms Manager")) {
+                if (cp.Doc.GetTextUnsafe("button").Equals("Go To Forms Manager")) {
                     RedirectController.redirectToFormList(cp);
                     return "";
                 }
                 // 
                 // -- cancel
-                if (cp.Doc.GetText("button").Equals(Constants.buttonCancel)) { 
+                if (cp.Doc.GetTextUnsafe("button").Equals(Constants.buttonCancel)) {
                     RedirectController.redirectToFormPortal(cp);
                     return "";
                 }
@@ -58,7 +58,7 @@ namespace Contensive.FormWidget.Addons {
                 using (var app = new ApplicationModel(cp)) {
                     var layout = app.cp.AdminUI.CreateLayoutBuilder();
                     //
-                    if (app.cp.Doc.GetText("button") == "Create Test Data") {
+                    if (app.cp.Doc.GetTextUnsafe("button") == "Create Test Data") {
                         layout.body += createTestData(app);
                     }
                     layout.title = "Create Forms Manager Test Data Tool";

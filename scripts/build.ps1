@@ -70,11 +70,12 @@ switch ($DeployType) {
         Write-Host ""
     }
     default {
-        if (-not $env:CONTENSIVE_NOPAUSE) {
+        # Skip the pause for `build.cmd /nopause` (build.cmd sets %nopause%, inherited as $env:nopause) and in non-interactive runs (Claude Code / CI)
+        if ($env:nopause -ne '1' -and [Environment]::UserInteractive -and -not [Console]::IsInputRedirected) {
             Write-Host "Press any key to continue or Ctrl+C to cancel..."
             $null = $Host.UI.RawUI.ReadKey('NoEcho,IncludeKeyDown')
+            Write-Host ""
         }
-        Write-Host ""
     }
 }
 
@@ -82,6 +83,7 @@ Invoke-ContensiveBuild `
     -CollectionName    'Form Wizard' `
     -CollectionPath    "$projectRoot\Collections\aoFormWizard" `
     -SolutionPath      "$projectRoot\Source\aoFormWizard.sln" `
+    -DotnetProjectPath "$projectRoot\Source\aoFormWizard3\aoFormWizard3.csproj" `
     -BinPath           "$projectRoot\Source\aoFormWizard3\bin\$Configuration\netstandard2.0" `
     -Configuration     $Configuration `
     -DeploymentRoot    'C:\Deployments\aoFormWizard' `

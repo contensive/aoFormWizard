@@ -23,7 +23,7 @@ namespace Contensive.FormWidget.Addons {
                 int applicationId = cp.Doc.GetInteger("applicationId");
                 int score = cp.Doc.GetInteger("score");
                 int responseId = cp.Doc.GetInteger("responseId");
-                string comment = cp.Doc.GetText("comment");
+                string comment = cp.Doc.GetTextSafe("comment");
                 bool userIsInGroup = false;
                 var applicationScoreWidget = ApplicationScoreWidgetsModel.create<ApplicationScoreWidgetsModel>(cp, applicationId);
                 if (applicationScoreWidget != null) {

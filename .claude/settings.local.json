@@ -6,7 +6,11 @@
       "Bash(git rm:*)",
       "Bash(grep:*)",
       "WebFetch(domain:contensive.s3.amazonaws.com)",
-      "Bash(npx --yes resvg-cli:*)"
+      "Bash(npx --yes resvg-cli:*)",
+      "Bash(git -C \"C:\\\\Git\\\\contensive-skills\" pull)",
+      "Bash(dotnet restore:*)",
+      "WebFetch(domain:contensive.github.io)",
+      "Bash(nopause=1 scripts/build.cmd:*)"
     ]
   }
 }

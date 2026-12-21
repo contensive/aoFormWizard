@@ -21,7 +21,7 @@ namespace Contensive.FormWidget.Models.Domain {
             public string formName { get; set; }
             public int formResponseCount { get; set; }
         }
-        public FormListDataModel(CPBaseClass cp, FormListAddon.RequestModel request, string sqlOrderBy, string searchTerm, int pageNumber, int pageSize) {
+        public FormListDataModel(CPBaseClass cp, FormListAddon.RequestModel request, string orderBy, string searchTerm, int pageNumber, int pageSize) {
             try {
                 //
                 // -- sql where from search and filters
@@ -63,7 +63,7 @@ namespace Contensive.FormWidget.Models.Domain {
                     where 
 	                    {sqlWhere}
                     order by
-                        {(string.IsNullOrEmpty(sqlOrderBy) ? "f.id desc" : sqlOrderBy)}
+                        {orderBy}
                     OFFSET 
                         {(pageNumber - 1) * pageSize} ROWS FETCH NEXT {pageSize} ROWS ONLY
                 ";
@@ -71,7 +71,7 @@ namespace Contensive.FormWidget.Models.Domain {
                     foreach (DataRow row in dt.Rows) {
                         rowData.Add(new RowDataModel() {
                             formId = cp.Utils.EncodeInteger(row["formId"]),
-                            formName = cp.Utils.EncodeText(row["formName"]),
+                            formName = cp.Utils.EncodeTextUnsafe(row["formName"]),
                             formResponseCount = cp.Utils.EncodeInteger(row["formResponseCount"]),
                         });
                     }

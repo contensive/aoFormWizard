@@ -35,7 +35,7 @@ namespace Contensive.FormWidget.Models.Db {
             List<NameIdModel> result = [];
             using (DataTable dt = cp.Db.ExecuteQuery("select name,id from ccForms where active>0 order by name")) {
                 foreach (DataRow row in dt.Rows) {
-                    result.Add(new NameIdModel(cp.Utils.EncodeText(row[0]), cp.Utils.EncodeInteger(row[1])));
+                    result.Add(new NameIdModel(cp.Utils.EncodeTextUnsafe(row[0]), cp.Utils.EncodeInteger(row[1])));
                 }
             }
             return result;
@@ -80,15 +80,15 @@ namespace Contensive.FormWidget.Models.Db {
                         DataRow row = dt.Rows[0];
                         var form = addDefault<FormModel>(cp);
                         form.addResetButton = cp.Utils.EncodeBoolean(row["addResetButton"]);
-                        form.backButtonName = cp.Utils.EncodeText(row["backButtonName"]);
-                        form.continueButtonName = cp.Utils.EncodeText(row["continueButtonName"]);
-                        form.resetButtonName = cp.Utils.EncodeText(row["resetButtonName"]);
-                        form.submitButtonName = cp.Utils.EncodeText(row["submitButtonName"]);
-                        form.saveButtonName = cp.Utils.EncodeText(row["saveButtonName"]);
+                        form.backButtonName = cp.Utils.EncodeTextUnsafe(row["backButtonName"]);
+                        form.continueButtonName = cp.Utils.EncodeTextUnsafe(row["continueButtonName"]);
+                        form.resetButtonName = cp.Utils.EncodeTextUnsafe(row["resetButtonName"]);
+                        form.submitButtonName = cp.Utils.EncodeTextUnsafe(row["submitButtonName"]);
+                        form.saveButtonName = cp.Utils.EncodeTextUnsafe(row["saveButtonName"]);
                         form.joingroupid = cp.Utils.EncodeInteger(row["joingroupid"]);
                         form.notificationemailid = cp.Utils.EncodeInteger(row["notificationemailid"]);
                         form.responseemailid = cp.Utils.EncodeInteger(row["responseemailid"]);
-                        form.thankyoucopy = cp.Utils.EncodeText(row["thankyoucopy"]);
+                        form.thankyoucopy = cp.Utils.EncodeTextUnsafe(row["thankyoucopy"]);
                         form.useUserProperty = cp.Utils.EncodeBoolean(row["useUserProperty"]);
                         form.allowRecaptcha = cp.Utils.EncodeBoolean(row["allowRecaptcha"]);
                         form.createdBy = cp.Utils.EncodeInteger(row["createdBy"]);

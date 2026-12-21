@@ -33,7 +33,7 @@ namespace Contensive.FormWidget.Controllers {
                 }
                 // 
                 // -- else not authorized
-                return "<p class=\">You are not authorized to use this application.</p>";
+                return "<p class=\"text-danger\">You are not authorized to use this application.</p>";
 
             } catch (Exception ex) {
                 cp.Site.ErrorReport(ex);

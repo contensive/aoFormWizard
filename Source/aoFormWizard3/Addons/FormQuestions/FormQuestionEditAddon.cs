@@ -151,13 +151,13 @@ namespace Contensive.FormWidget.Addons {
                 //
                 layoutBuilder.addRow();
                 layoutBuilder.rowName = "Question Type";
-                layoutBuilder.rowValue = cp.Html5.SelectList("inputTypeId", formQuestion?.inputTypeId.ToString() ?? "", "Short Text Answer,Long Text Answer,Check Boxes choose one,Radio Boxes choose many,Upload File,Select List choose one", "form-control");
+                layoutBuilder.rowValue = cp.Html5.SelectList("inputTypeId", formQuestion?.inputTypeId.ToString() ?? "", "Short Text Answer,Long Text Answer,Check Boxes choose many,Radio Boxes choose one,Upload File,Select List choose one", "", "form-control");
                 layoutBuilder.rowHelp = "The type of field: Text for short text fields, TextArea for longer text fields, Radio (to choose one of the listed options), Checkbox (to select multiple listed options), Select (to select one listed option in a dropdown) and File (to upload an image file).";
                 //
                 layoutBuilder.addRow();
                 layoutBuilder.rowName = "Option List";
                 layoutBuilder.rowValue = cp.Html5.InputTextArea("optionList", 255, formQuestion?.optionList ?? "", "form-control");
-                layoutBuilder.rowHelp = "A short list of choices separated by commas for radio or checkbox fields. For example to create a choice between red and blue, enter \"red,blue\" (without the quotes).";
+                layoutBuilder.rowHelp = "A list of choices for radio, checkbox, or select fields. Separate options with commas or put each on its own line. For example: \"red,blue\" or one per line.";
                 //
                 layoutBuilder.addRow();
                 layoutBuilder.rowName = "Section Headline";
@@ -179,8 +179,6 @@ namespace Contensive.FormWidget.Addons {
                 layoutBuilder.addFormButton(Constants.buttonCancel);
                 layoutBuilder.addFormButton(Constants.buttonDelete);
                 // 
-                // -- add hiddens
-                //
                 // -- set rqs for subnav links
                 cp.Doc.AddRefreshQueryString(Constants.rnFormId, request.formId);
                 cp.Doc.AddRefreshQueryString(Constants.rnFormPageId, request.formPageId);
@@ -226,23 +224,23 @@ namespace Contensive.FormWidget.Addons {
                 this.cp = cp;
                 //
                 // -- implement the remove-filter feature
-                string removeFilter = cp.Doc.GetText(Constants.rnRemoveFilter);
+                string removeFilter = cp.Doc.GetTextUnsafe(Constants.rnRemoveFilter);
                 if (!string.IsNullOrEmpty(removeFilter)) { cp.Doc.SetProperty(removeFilter, ""); }
                 //
                 // -- initialize properties (cannot use default constructor)
-                button = cp.Doc.GetText(Constants.rnButton);
+                button = cp.Doc.GetTextUnsafe(Constants.rnButton);
                 formId = cp.Doc.GetInteger(Constants.rnFormId);
                 formPageId = cp.Doc.GetInteger(Constants.rnFormPageId);
                 formQuestionId = cp.Doc.GetInteger(Constants.rnFormQuestionId);
                 //
                 // -- individual fields for the record, request name and requestModel name match the field name (except id)
-                name = cp.Doc.GetText("name");
-                headline = cp.Doc.GetText("headline");
-                caption = cp.Doc.GetText("caption");
-                description = cp.Doc.GetText("description");
+                name = cp.Doc.GetTextSafe("name");
+                headline = cp.Doc.GetTextSafe("headline");
+                caption = cp.Doc.GetTextSafe("caption");
+                description = cp.Doc.GetTextUnsafe("description");
                 required = cp.Doc.GetBoolean("required");
                 inputTypeId = cp.Doc.GetInteger("inputTypeId");
-                optionList = cp.Doc.GetText("optionList");
+                optionList = cp.Doc.GetTextSafe("optionList");
             }
             private CPBaseClass cp;
             //

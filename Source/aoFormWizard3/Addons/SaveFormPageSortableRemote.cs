@@ -11,7 +11,7 @@ namespace Contensive.FormWidget.Addons {
             try {
                 if (!cp.User.IsAdmin) { return "{}"; }
                 //
-                List<string> argList = cp.Doc.GetText("sortlist").Split(',').ToList();
+                List<string> argList = cp.Doc.GetTextUnsafe("sortlist").Split(',').ToList();
                 if (argList.Count == 0) { return "{}"; }
                 //
                 int ptr = 0;

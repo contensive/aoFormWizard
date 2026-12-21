@@ -123,8 +123,6 @@ namespace Contensive.FormWidget.Addons {
                 layoutBuilder.addFormButton(Constants.buttonSave);
                 layoutBuilder.addFormButton(Constants.buttonCancel);
                 //
-                // -- add hiddens
-                //
                 // -- set rqs for subnav links
                 cp.Doc.AddRefreshQueryString(Constants.rnFormId, request.formId);
                 //
@@ -157,11 +155,11 @@ namespace Contensive.FormWidget.Addons {
                 this.cp = cp;
                 //
                 // -- implement the remove-filter feature
-                string removeFilter = cp.Doc.GetText(Constants.rnRemoveFilter);
+                string removeFilter = cp.Doc.GetTextUnsafe(Constants.rnRemoveFilter);
                 if (!string.IsNullOrEmpty(removeFilter)) { cp.Doc.SetProperty(removeFilter, ""); }
                 //
                 // -- initialize properties (cannot use default constructor)
-                button = cp.Doc.GetText(Constants.rnButton);
+                button = cp.Doc.GetTextUnsafe(Constants.rnButton);
                 formId = cp.Doc.GetInteger(Constants.rnFormId);
                 //
                 // -- individual fields for the record

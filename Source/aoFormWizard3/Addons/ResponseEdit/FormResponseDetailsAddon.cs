@@ -166,7 +166,8 @@ namespace Contensive.FormWidget.Addons {
                 layoutBuilder.addFormButton(Constants.ButtonPrint);
                 layoutBuilder.addFormButton(Constants.buttonCancel);
                 //
-                // -- feature subnav link querystring - clicks must include these values
+                // -- set rqs for subnav links
+                cp.Doc.AddRefreshQueryString(Constants.rnFormId, request.formId);
                 cp.Doc.AddRefreshQueryString(Constants.rnFormResponseId, request.formResponseId);
                 cp.Doc.AddRefreshQueryString(Constants.rnResponseUserId, request.responseUserId);
                 //
@@ -180,10 +181,10 @@ namespace Contensive.FormWidget.Addons {
         public class RequestModel {
             //
             public RequestModel(CPBaseClass cp) {
-                string removeFilter = cp.Doc.GetText(Constants.rnRemoveFilter);
+                string removeFilter = cp.Doc.GetTextUnsafe(Constants.rnRemoveFilter);
                 if (!string.IsNullOrEmpty(removeFilter)) { cp.Doc.SetProperty(removeFilter, ""); }
                 //
-                button = cp.Doc.GetText(Constants.rnButton);
+                button = cp.Doc.GetTextUnsafe(Constants.rnButton);
                 formId = cp.Doc.GetInteger(Constants.rnFormId);
                 formResponseId = cp.Doc.GetInteger(Constants.rnFormResponseId);
                 responseUserId = cp.Doc.GetInteger(Constants.rnResponseUserId);

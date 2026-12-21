@@ -31,7 +31,7 @@ namespace Contensive.FormWidget.Models.Domain {
             /// </summary>
             public string formResponseData { get; set; }
         }
-        public FormResponseListDataModel(CPBaseClass cp, FormResponseListAddon.RequestModel request, string sqlOrderBy, string searchTerm, int pageNumber, int pageSize) {
+        public FormResponseListDataModel(CPBaseClass cp, FormResponseListAddon.RequestModel request, string orderBy, string searchTerm, int pageNumber, int pageSize) {
             try {
                 //
                 // -- sql where from search and filters
@@ -70,7 +70,7 @@ namespace Contensive.FormWidget.Models.Domain {
                     where 
 	                    {sqlWhere}
                     order by
-                        {(string.IsNullOrEmpty(sqlOrderBy) ? "r.id desc" : sqlOrderBy)}
+                        {orderBy}
                     OFFSET 
                         {(pageNumber - 1) * pageSize} ROWS FETCH NEXT {pageSize} ROWS ONLY
                 ";
@@ -78,12 +78,12 @@ namespace Contensive.FormWidget.Models.Domain {
                     foreach (DataRow row in dt.Rows) {
                         rowData.Add(new RowDataModel() {
                             formId = cp.Utils.EncodeInteger(row["formId"]),
-                            formName = cp.Utils.EncodeText(row["formName"]),
+                            formName = cp.Utils.EncodeTextUnsafe(row["formName"]),
                             formResponseId = cp.Utils.EncodeInteger(row["formResponseId"]),
-                            formResponseName = cp.Utils.EncodeText(row["formResponseName"]),
-                            formResponseData = cp.Utils.EncodeText(row["formResponseData"]),
+                            formResponseName = cp.Utils.EncodeTextUnsafe(row["formResponseName"]),
+                            formResponseData = cp.Utils.EncodeTextUnsafe(row["formResponseData"]),
                             submitterId = cp.Utils.EncodeInteger(row["submitterId"]),
-                            submitterName = cp.Utils.EncodeText(row["submitterName"]),
+                            submitterName = cp.Utils.EncodeTextUnsafe(row["submitterName"]),
                             started = GenericController.encodeNullableDate(row["started"]),
                             submitted = GenericController.encodeNullableDate(row["submitted"])
                         });

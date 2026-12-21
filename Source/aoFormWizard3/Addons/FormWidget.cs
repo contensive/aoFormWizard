@@ -20,7 +20,7 @@ namespace Contensive.FormWidget.Addons {
                 cp.Log.Debug($"FormWidget, enter");
                 //
                 // -- if called as a remote method without an instanceId (e.g. bot hitting /FormWidgetSubmit directly), exit gracefully
-                if (!cp.User.IsEditing() && string.IsNullOrEmpty(cp.Doc.GetText("instanceId"))) {
+                if (!cp.User.IsEditing() && string.IsNullOrEmpty(cp.Doc.GetTextUnsafe("instanceId"))) {
                     cp.Log.Warn($"FormWidget, called without instanceId, user [{cp.User.Id}:{cp.User.Name}], visit [{cp.Visit.Id}], visitor [{cp.Visitor.Id}]");
                     return string.Empty;
                 }

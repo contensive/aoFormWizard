@@ -173,19 +173,19 @@ namespace Contensive.FormWidget.Addons {
                 this.cp = cp;
                 //
                 // -- implement the remove-filter feature
-                string removeFilter = cp.Doc.GetText(Constants.rnRemoveFilter);
+                string removeFilter = cp.Doc.GetTextUnsafe(Constants.rnRemoveFilter);
                 if (!string.IsNullOrEmpty(removeFilter)) { cp.Doc.SetProperty(removeFilter, ""); }
                 //
                 // -- initialize properties
-                button = cp.Doc.GetText(Constants.rnButton);
+                button = cp.Doc.GetTextUnsafe(Constants.rnButton);
                 formId = cp.Doc.GetInteger(Constants.rnFormId);
                 //
                 // -- individual fields for the record
                 addResetButton = cp.Doc.GetBoolean("addResetButton");
-                resetButtonName = cp.Doc.GetText("resetButtonName");
-                backButtonName = cp.Doc.GetText("backButtonName");
-                continueButtonName = cp.Doc.GetText("continueButtonName");
-                submitButtonName = cp.Doc.GetText("submitButtonName");
+                resetButtonName = cp.Doc.GetTextSafe("resetButtonName");
+                backButtonName = cp.Doc.GetTextSafe("backButtonName");
+                continueButtonName = cp.Doc.GetTextSafe("continueButtonName");
+                submitButtonName = cp.Doc.GetTextSafe("submitButtonName");
             }
             private CPBaseClass cp;
             //

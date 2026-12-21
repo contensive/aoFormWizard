@@ -11,9 +11,6 @@ namespace Contensive.FormWidget.Models.Db {
         // ====================================================================================================
         // -- instance properties
         public int formId { get; set; }
-        public string anchorTag { get; set; }
-        public int animateStyleId { get; set; }
-        public int animateSpeedId { get; set; }
         // 
         // ====================================================================================================
         public new static FormWidgetModel createOrAddSettings(CPBaseClass cp, string settingsGuid, string recordNameOrSuffix) {

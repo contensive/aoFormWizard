@@ -95,68 +95,74 @@ namespace Contensive.FormWidget.Addons {
             try {
                 //
                 // -- init layoutbuilder
-                LayoutBuilderListBaseClass layoutBuilder = cp.AdminUI.CreateLayoutBuilderList();
-                layoutBuilder.callbackAddonGuid = guidAddon;
+                LayoutBuilderListBaseClass layoutBuilder = cp.AdminUI.CreateLayoutBuilderList(guidAddon);
                 //
                 // -- init parent portal data
                 //
                 // -- setup column headers
-                layoutBuilder.addColumn();
-                layoutBuilder.columnCaption = "&nbsp;";
-                layoutBuilder.columnName = "";
-                layoutBuilder.columnCaptionClass = AfwStyles.afwWidth50px + AfwStyles.afwTextAlignCenter;
-                layoutBuilder.columnCellClass = AfwStyles.afwTextAlignCenter;
-                layoutBuilder.columnVisible = true;
-                layoutBuilder.columnDownloadable = false;
+                layoutBuilder.addColumn(new ReportListColumnBaseClass {
+                    caption = "",
+                    captionClass = AfwStyles.afwWidth50px + AfwStyles.afwTextAlignCenter,
+                    cellClass = AfwStyles.afwTextAlignCenter,
+                    sortable = false,
+                    downloadable = false
+                });
+                layoutBuilder.addColumn(new ReportListColumnBaseClass {
+                    caption = "",
+                    captionClass = AfwStyles.afwWidth50px + AfwStyles.afwTextAlignCenter,
+                    cellClass = AfwStyles.afwTextAlignCenter,
+                    sortable = false,
+                    downloadable = false
+                });
+                layoutBuilder.addColumn(new ReportListColumnBaseClass {
+                    name = "formName",
+                    caption = "Form",
+                    captionClass = AfwStyles.afwWidth400px + AfwStyles.afwTextAlignLeft,
+                    cellClass = AfwStyles.afwTextAlignLeft,
+                    sortable = true,
+                    downloadable = true
+                });
+                layoutBuilder.addColumn(new ReportListColumnBaseClass {
+                    name = "formResponseCount",
+                    caption = "Responses",
+                    captionClass = AfwStyles.afwTextAlignLeft,
+                    cellClass = AfwStyles.afwTextAlignLeft,
+                    sortable = true,
+                    downloadable = true
+                });
                 //
-                layoutBuilder.addColumn();
-                layoutBuilder.columnCaption = "&nbsp;";
-                layoutBuilder.columnName = "";
-                layoutBuilder.columnCaptionClass = AfwStyles.afwWidth50px + AfwStyles.afwTextAlignCenter;
-                layoutBuilder.columnCellClass = AfwStyles.afwTextAlignCenter;
-                layoutBuilder.columnVisible = true;
-                layoutBuilder.columnDownloadable = false;
-                // 
-                layoutBuilder.addColumn();
-                layoutBuilder.columnCaption = "Form";
-                layoutBuilder.columnName = "Form";
-                layoutBuilder.columnCaptionClass = AfwStyles.afwWidth400px + AfwStyles.afwTextAlignLeft;
-                layoutBuilder.columnCellClass = AfwStyles.afwTextAlignLeft;
-                layoutBuilder.columnVisible = true;
-                layoutBuilder.columnDownloadable = true;
-                // 
-                layoutBuilder.addColumn();
-                layoutBuilder.columnCaption = "Responses";
-                layoutBuilder.columnName = "Responses";
-                layoutBuilder.columnCaptionClass = AfwStyles.afwTextAlignLeft;
-                layoutBuilder.columnCellClass = AfwStyles.afwTextAlignLeft;
-                layoutBuilder.columnVisible = true;
-                layoutBuilder.columnDownloadable = true;
-                //
-                // -- add column for elipsis menu
+                // -- sort whitelist
+                string sqlSortField = layoutBuilder.sortField switch {
+                    "formName" => "f.name",
+                    "formResponseCount" => "(select count(*) from ccFormResponse r where r.formId=f.id)",
+                    _ => "f.id"
+                };
+                string sortDirection = (layoutBuilder.sortDirection == "desc") ? "desc" : "asc";
+                string orderBy = (string.IsNullOrEmpty(layoutBuilder.sortField)) ? "f.id desc" : $"{sqlSortField} {sortDirection}";
                 //
                 // -- build data
-                FormListDataModel data = new(cp, request, layoutBuilder.sqlOrderBy, layoutBuilder.sqlSearchTerm, layoutBuilder.paginationPageNumber, layoutBuilder.paginationPageSize);
+                FormListDataModel data = new(cp, request, orderBy, layoutBuilder.sqlSearchTerm, layoutBuilder.paginationPageNumber, layoutBuilder.paginationPageSize);
                 //
                 layoutBuilder.recordCount = data.rowCount;
                 //
                 int rowPtr = 0;
                 int rowPtrStart = layoutBuilder.paginationPageSize * (layoutBuilder.paginationPageNumber - 1);
-                int peopleCid = cp.Content.GetID("people");
+                int formsCid = cp.Content.GetID("forms");
                 foreach (var row in data.rowData) {
                     layoutBuilder.addRow();
                     //
                     layoutBuilder.setCell((rowPtrStart + rowPtr + 1).ToString());
                     //
-                    layoutBuilder.setCell($"<input type=checkbox name=\"row{rowPtr}\" value=\"{row.formId}\">");
-                    // 
+                    layoutBuilder.setCellHtml($"<input type=checkbox name=\"row{rowPtr}\" value=\"{row.formId}\">");
+                    //
                     string formLink = cp.AdminUI.GetPortalFeatureLink(Constants.guidPortalForms, FormEditAddon.guidPortalFeature) + $"&{Constants.rnFormId}={row.formId}";
-                    layoutBuilder.setCell($"<a href=\"{formLink}\">{(string.IsNullOrEmpty(row.formName) ? "(Unnamed Form)" : row.formName)}</a>", row.formName);
+                    layoutBuilder.setCellHtml($"<a href=\"{formLink}\">{cp.Utils.EncodeHTML(string.IsNullOrEmpty(row.formName) ? "(Unnamed Form)" : row.formName)}</a>", row.formName);
                     //
                     string formResponseCountLink = cp.AdminUI.GetPortalFeatureLink(Constants.guidPortalForms, FormResponseListAddon.guidPortalFeature) + $"&{Constants.rnFormId}={row.formId}";
-                    layoutBuilder.setCell($"<a href=\"{formResponseCountLink}\">{row.formResponseCount}</a>", row.formResponseCount.ToString());
+                    layoutBuilder.setCellHtml($"<a href=\"{formResponseCountLink}\">{row.formResponseCount}</a>", row.formResponseCount.ToString());
                     //
-                    // -- elipsis menu
+                    // -- ellipsis menu
+                    layoutBuilder.addRowEllipseMenuItem("Edit", $"?af=4&cid={formsCid}&id={row.formId}");
                     //
                     rowPtr += 1;
                 }
@@ -188,10 +194,10 @@ namespace Contensive.FormWidget.Addons {
         public class RequestModel {
             //
             public RequestModel(CPBaseClass cp) {
-                string removeFilter = cp.Doc.GetText(Constants.rnRemoveFilter);
+                string removeFilter = cp.Doc.GetTextUnsafe(Constants.rnRemoveFilter);
                 if (!string.IsNullOrEmpty(removeFilter)) { cp.Doc.SetProperty(removeFilter, ""); }
                 //
-                button = cp.Doc.GetText(Constants.rnButton);
+                button = cp.Doc.GetTextUnsafe(Constants.rnButton);
                 sampleId = cp.Doc.GetInteger(Constants.rnSampleId);
             }
             //

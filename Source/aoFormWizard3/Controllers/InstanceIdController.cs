@@ -20,13 +20,13 @@ namespace Contensive.FormWidget.Controllers {
             // 
             // -- check arguments
 
-            string result = cp.Doc.GetText("instanceId");
+            string result = cp.Doc.GetTextUnsafe("instanceId");
 
             if ((cp.Request.PathPage ?? "") == (cp.Site.GetText("adminurl") ?? "")) {
                 // 
                 // -- addon run on admin site
                 result = "DesignBlockUsedOnAdminSite-[" + designBlockName + "]";
-                if (!string.IsNullOrEmpty(cp.Doc.GetText(result))) {
+                if (!string.IsNullOrEmpty(cp.Doc.GetTextUnsafe(result))) {
                     // 
                     // -- admin site, second occurance, display error
                     returnHtmlMessage += "<p>Error, this design block is used twice on the admin site. This is only allowed if it was added with the drag-drop tool, or includes a unique instance id.</p>";

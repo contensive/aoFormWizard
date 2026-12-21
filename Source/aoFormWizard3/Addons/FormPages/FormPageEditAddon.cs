@@ -110,8 +110,9 @@ namespace Contensive.FormWidget.Addons {
                 //
                 // -- init parent portal data
                 FormModel form = DbBaseModel.create<FormModel>(cp, request.formId);
-                if (form == null) { 
+                if (form == null) {
                     RedirectController.redirectToFormList(cp);
+                    return "";
                 }
                 FormPageModel formPage = DbBaseModel.create<FormPageModel>(cp, request.formPageId);
                 // 
@@ -140,11 +141,10 @@ namespace Contensive.FormWidget.Addons {
                 layoutBuilder.addFormButton(Constants.buttonCancel);
                 layoutBuilder.addFormButton(Constants.buttonDelete);
                 // 
-                // -- add hiddens
                 //
                 // -- set rqs for subnav links
-                cp.Doc.AddRefreshQueryString(Constants.rnFormPageId, request.formPageId);
                 cp.Doc.AddRefreshQueryString(Constants.rnFormId, request.formId);
+                cp.Doc.AddRefreshQueryString(Constants.rnFormPageId, request.formPageId);
                 //
                 return layoutBuilder.getHtml();
             } catch (Exception ex) {
@@ -181,17 +181,17 @@ namespace Contensive.FormWidget.Addons {
                 this.cp = cp;
                 //
                 // -- implement the remove-filter feature
-                string removeFilter = cp.Doc.GetText(Constants.rnRemoveFilter);
+                string removeFilter = cp.Doc.GetTextUnsafe(Constants.rnRemoveFilter);
                 if (!string.IsNullOrEmpty(removeFilter)) { cp.Doc.SetProperty(removeFilter, ""); }
                 //
                 // -- initialize properties (cannot use default constructor)
-                button = cp.Doc.GetText(Constants.rnButton);
+                button = cp.Doc.GetTextUnsafe(Constants.rnButton);
                 formId = cp.Doc.GetInteger(Constants.rnFormId);
                 formPageId = cp.Doc.GetInteger(Constants.rnFormPageId);
                 //
                 // -- individual fields for the record, request name and requestModel name match the field name (except id)
-                name = cp.Doc.GetText("name");
-                description = cp.Doc.GetText("description");
+                name = cp.Doc.GetTextSafe("name");
+                description = cp.Doc.GetTextUnsafe("description");
             }
             private CPBaseClass cp;
             //

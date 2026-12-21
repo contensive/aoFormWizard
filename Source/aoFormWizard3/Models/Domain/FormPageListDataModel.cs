@@ -24,7 +24,7 @@ namespace Contensive.FormWidget.Models.Domain {
             public int formQuestionCount { get; set; }
             public string formPageSortOrder { get; set; }
         }
-        public FormPageListDataModel(CPBaseClass cp, FormPageListAddon.RequestModel request, string sqlOrderBy, string searchTerm, int pageNumber, int pageSize) {
+        public FormPageListDataModel(CPBaseClass cp, FormPageListAddon.RequestModel request, string orderBy, string searchTerm, int pageNumber, int pageSize) {
             try {
                 //
                 // -- sql where from search and filters
@@ -65,7 +65,7 @@ namespace Contensive.FormWidget.Models.Domain {
                     where 
 	                    {sqlWhere}
                     order by
-                        {(string.IsNullOrEmpty(sqlOrderBy) ? "p.sortorder,p.id" : sqlOrderBy)}
+                        {orderBy}
                     OFFSET 
                         {(pageNumber - 1) * pageSize} ROWS FETCH NEXT {pageSize} ROWS ONLY
                 ";
@@ -73,11 +73,11 @@ namespace Contensive.FormWidget.Models.Domain {
                     foreach (DataRow row in dt.Rows) {
                         rowData.Add(new RowDataModel() {
                             formPageId = cp.Utils.EncodeInteger(row["formPageId"]),
-                            formPageName = cp.Utils.EncodeText(row["formPageName"]),
+                            formPageName = cp.Utils.EncodeTextUnsafe(row["formPageName"]),
                             formId = cp.Utils.EncodeInteger(row["formId"]),
-                            formName = cp.Utils.EncodeText(row["formName"]),
+                            formName = cp.Utils.EncodeTextUnsafe(row["formName"]),
                             formQuestionCount = cp.Utils.EncodeInteger(row["formQuestionCount"]),
-                            formPageSortOrder = cp.Utils.EncodeText(row["formPageSortOrder"]),
+                            formPageSortOrder = cp.Utils.EncodeTextUnsafe(row["formPageSortOrder"]),
                         });
                     }
                 }

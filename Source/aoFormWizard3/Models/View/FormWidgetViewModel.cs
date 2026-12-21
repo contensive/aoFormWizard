@@ -213,7 +213,7 @@ namespace Contensive.FormWidget.Models.View {
                 //
                 cp.Log.Debug($"aoFormWizard.FormSetViewModel.create() start, isMultipagePreviewMode [{isEditing}], isMultipagePreviewMode [{isEditing}], formResponseId [{formResponseId}]");
                 //
-                string button = cp.Doc.GetText("button");
+                string button = cp.Doc.GetTextUnsafe("button");
                 if (cp.User.IsAdmin) {
                     //
                     // -- process special cases. handle create form
@@ -421,7 +421,7 @@ namespace Contensive.FormWidget.Models.View {
                     //
                     var optionList = new List<OptionClass>();
                     int optionPtr = 1;
-                    foreach (var questionOptionName in question.optionList.Split(',')) {
+                    foreach (var questionOptionName in question.optionList.Split(new[] { ',', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).Select(o => o.Trim())) {
                         if (string.IsNullOrEmpty(questionOptionName)) { continue; }
                         //
                         optionList.Add(new OptionClass() {
@@ -668,7 +668,7 @@ namespace Contensive.FormWidget.Models.View {
             using (DataTable dt = cp.Db.ExecuteQuery("select id, name from ccForms order by name")) {
                 foreach (DataRow row in dt.Rows) {
                     int formId = cp.Utils.EncodeInteger(row["id"]);
-                    asdf.selectOptions.Add(new NameValueSelected(cp.Utils.EncodeText(row["name"]), formId.ToString(), formId == currentFormId));
+                    asdf.selectOptions.Add(new NameValueSelected(cp.Utils.EncodeTextUnsafe(row["name"]), formId.ToString(), formId == currentFormId));
                 }
             }
         }
@@ -763,7 +763,7 @@ namespace Contensive.FormWidget.Models.View {
                         //
                         var optionList = new List<OptionClass>();
                         int optionPtr = 1;
-                        foreach (var questionOptionName in question.optionList.Split(',')) {
+                        foreach (var questionOptionName in question.optionList.Split(new[] { ',', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).Select(o => o.Trim())) {
                             if (string.IsNullOrEmpty(questionOptionName)) { continue; }
                             //
                             optionList.Add(new OptionClass() {
@@ -993,7 +993,7 @@ namespace Contensive.FormWidget.Models.View {
             try {
                 //
                 // -- honeypot spam protection: if hidden field has a value, silently reject
-                string honeypotValue = cp.Doc.GetText("website_url");
+                string honeypotValue = cp.Doc.GetTextUnsafe("website_url");
                 if (!string.IsNullOrEmpty(honeypotValue)) {
                     cp.Utils.AppendLog("FormSubmit, honeypot triggered - rejecting as spam");
                     return false;
@@ -1009,7 +1009,7 @@ namespace Contensive.FormWidget.Models.View {
                     }
                 }
                 //
-                string button = cp.Doc.GetText("button");
+                string button = cp.Doc.GetTextUnsafe("button");
                 int srcPageId = cp.Doc.GetInteger("srcPageId");
                 //
                 // -- handle no button
@@ -1103,7 +1103,7 @@ namespace Contensive.FormWidget.Models.View {
                         };
                         savedAnswersForm_Page.questionDict.Add(formPage_Question.id, savedAnswersForm_Page_Question);
                     }
-                    string requestAnswer_Text = cp.Doc.GetText("formField_" + formPage_Question.id);
+                    string requestAnswer_Text = cp.Doc.GetTextSafe("formField_" + formPage_Question.id);
                     //
                     // -- invalid request. Mark the field and continue to check all the fields, then return
                     savedAnswersForm_Page_Question.invalidAnswer = false;
@@ -1133,7 +1133,7 @@ namespace Contensive.FormWidget.Models.View {
                                 var requestAnswer_OptionsSelectedList = new List<string>(requestAnswer_Text.Split(','));
                                 int optionPtr = 1;
                                 var requestAnswer_OptionsSelectedList_Names = new List<string>();
-                                foreach (var formPage_Question_Option in formPage_Question.optionList.Split(',')) {
+                                foreach (var formPage_Question_Option in formPage_Question.optionList.Split(new[] { ',', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).Select(o => o.Trim())) {
                                     bool isSelected = requestAnswer_OptionsSelectedList.Contains(optionPtr.ToString());
                                     //
                                     // -- save answer
@@ -1159,7 +1159,7 @@ namespace Contensive.FormWidget.Models.View {
                         case (int)FormQuestionModel.inputTypeEnum.file: {
                                 hint = 20;
                                 string fieldName = "formField_" + formPage_Question.id;
-                                string uploadFilename = cp.Doc.GetText(fieldName);
+                                string uploadFilename = cp.Doc.GetTextUnsafe(fieldName);
                                 if (!string.IsNullOrEmpty(uploadFilename)) {
                                     hint = 21;
                                     var folder = DbBaseModel.createByUniqueName<LibraryFolderModel>(cp, "Form Wizard Uploads");
